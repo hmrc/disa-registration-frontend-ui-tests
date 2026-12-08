@@ -144,16 +144,15 @@ trait BasePage extends Matchers with PageObject {
 object ZReferenceGenerator {
   private val usedRefs = scala.collection.mutable.Set[String]()
   private val random   = new scala.util.Random()
-  private val badRefs  = Set("1400", "1500", "1503")
 
   def generate(): String = {
     val ref =
       Iterator
-        .continually(f"${random.nextInt(9999)}%04d")
-        .find(r => !usedRefs.contains(r) && !badRefs.contains(r))
+        .continually(f"Z${random.nextInt(1_000_000)}%06d")
+        .find(ref => !usedRefs.contains(ref))
         .get
 
     usedRefs += ref
-    s"Z$ref"
+    ref
   }
 }
