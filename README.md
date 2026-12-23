@@ -1,5 +1,3 @@
-**This is the template README. Please update this with project specific content.**
-
 # disa-registration-frontend-ui-tests
 
 disa-registration-frontend UI journey tests.
@@ -11,7 +9,7 @@ disa-registration-frontend UI journey tests.
 Start Mongo Docker container as follows:
 
 ```bash
-docker run --rm -d -p 27017:27017 --name mongo percona/percona-server-mongodb:6.0
+docker run --rm -d -p 27017:27017 --name mongo percona/percona-server-mongodb:7.0
 ```
 
 Start `DISA_REGISTRATION_ALL` services as follows:
@@ -29,6 +27,32 @@ Run tests as follows:
 
 ```bash
 sbt clean -Dbrowser="<browser>" -Denvironment="<environment>" test testReport
+```
+
+### Using the test script
+
+Alternatively, use `run_tests.sh`, which cleans the project, runs the tests and generates the test report:
+
+```bash
+./run_tests.sh <browser> <environment>
+```
+
+Both arguments are optional. `<browser>` defaults to `chrome` and `<environment>` defaults to `local`, so to run the tests locally in Chrome:
+
+```bash
+./run_tests.sh
+```
+
+Arguments are positional, so `<browser>` must be provided in order to set `<environment>`. For example, to run the tests locally in Firefox:
+
+```bash
+./run_tests.sh firefox local
+```
+
+### Running a single spec
+
+```bash
+sbt clean -Dbrowser="chrome" -Denvironment="local" "testOnly uk.gov.hmrc.ui.disa.specs.FullRegistrationJourneySpec" testReport
 ```
 
 ## Scalafmt
